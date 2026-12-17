@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "augur-re"
+version = "0.1.0"
+description = "AI reverse-engineering copilot: names variables, infers types, summarizes functions, and flags vulnerabilities in decompiled code."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "S4udiHa4k3r" }]
+keywords = [
+    "reverse-engineering", "decompiler", "ghidra", "binary-ninja",
+    "vulnerability-research", "llm", "ai", "security", "static-analysis",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Information Technology",
+    "Topic :: Security",
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+]
+# Core install is dependency-free and runs the offline mock backend.
+dependencies = []
+
+[project.optional-dependencies]
+# Needed only for the network backends (Ollama / OpenAI-compatible).
+llm = ["requests>=2.28"]
+dev = ["pytest>=7.0"]
+
+[project.urls]
+Homepage = "https://github.com/S4udiHa4k3r/AUGUR"
+Issues = "https://github.com/S4udiHa4k3r/AUGUR/issues"
+
+[project.scripts]
+augur = "augur.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["augur*"]
