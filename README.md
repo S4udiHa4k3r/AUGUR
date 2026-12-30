@@ -1,6 +1,9 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="AUGUR" width="760"/>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"/>
+  <img src="assets/banner.svg" alt="AUGUR" width="760"/>
+</picture>
 
 ### Read what the compiler left behind.
 
