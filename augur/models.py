@@ -30,7 +30,7 @@ class Severity(str, Enum):
         return order.index(self)
 
 
-@dataclass(slots=True)
+@dataclass
 class VarRename:
     """A proposed identifier rename, with the reasoning the model gave."""
 
@@ -39,7 +39,7 @@ class VarRename:
     reason: str = ""       # why this name (shown to the analyst, never blindly trusted)
 
 
-@dataclass(slots=True)
+@dataclass
 class SecurityFinding:
     """A potential weakness the model spotted in the function."""
 
@@ -53,7 +53,7 @@ class SecurityFinding:
         return self.severity.rank < other.severity.rank
 
 
-@dataclass(slots=True)
+@dataclass
 class FunctionAnnotation:
     """The full, structured understanding of one decompiled function."""
 
